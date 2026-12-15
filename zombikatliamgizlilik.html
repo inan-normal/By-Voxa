@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gizlilik Politikası — Zombi Katliamı</title>
+<meta name="description" content="Zombi Katliamı oyununda toplanan veriler, üçüncü taraflar, haklar ve veri silme hakkında gizlilik politikası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#07090f; --bg2:#0c101a; --panel:#101522; --line:rgba(255,255,255,.09);
+ --red:#ff2b4e; --cyan:#38e0ff; --gold:#f0c030; --toxic:#9dff4a;
+ --text:#e9edf5; --muted:#98a1b6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+h1,h2,h3{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;letter-spacing:.04em}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,9,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-family:"Bebas Neue";font-size:22px;color:#fff}
+.logo b{color:var(--red)}
+.nav-in .back{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:7px 13px;border-radius:10px}
+.nav-in .back:hover{color:#fff;background:#ffffff0d}
+header.hero{position:relative;min-height:300px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+#bgCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;padding:64px 0 44px}
+.kicker{display:inline-flex;font-size:11.5px;letter-spacing:.26em;color:var(--cyan);font-weight:800;text-transform:uppercase;border:1px solid #38e0ff33;background:#38e0ff0d;padding:6px 14px;border-radius:999px}
+header.hero h1{font-size:clamp(38px,7vw,64px);margin:14px 0 8px}
+header.hero p{color:var(--muted);max-width:620px;font-size:15px}
+.tarih{margin-top:14px;font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.05em}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:28px;color:#fff;margin-bottom:14px;display:flex;gap:12px;align-items:baseline}
+section h2 .no{font-family:"Bebas Neue";color:var(--red);font-size:22px}
+section h3{font-size:18px;margin:18px 0 8px;color:#dfe7f5}
+p,li{color:var(--muted);font-size:14.5px}
+ul,ol{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+b,strong{color:#e8eef8}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#fff;font-family:"Bebas Neue";letter-spacing:.06em;font-size:14px}
+td{color:var(--muted)}
+td b{color:#dfe7f5}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#38e0ff14;color:var(--cyan)}
+.tag.red{background:#ff2b4e14;color:#ff8ba0}
+.tag.gold{background:#f0c03014;color:var(--gold)}
+.note{border-left:3px solid var(--cyan);background:#38e0ff08;padding:14px 18px;border-radius:0 12px 12px 0;margin:14px 0}
+.warn{border-left-color:var(--gold);background:#f0c0300a}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:8px 18px;font-size:14px}
+.kv dt{color:#fff;font-weight:700}
+.kv dd{color:var(--muted)}
+footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.toc a{font-size:12.5px;border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--muted)}
+.toc a:hover{color:#fff;border-color:#38e0ff55}
+.rev{opacity:1}
+.rev.on{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">🧟 ZOMBİ <b>KATLİAMI</b></a>
+    <a class="back" href="https://my.dolawork.site/p/Vdi7hosfotOF13mg6kmlO0XFgpe/">← Ana Sayfaya Dön</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="bgCanvas"></canvas>
+  <div class="hero-in wrap">
+    <span class="kicker">Yasal Metin • Gizlilik</span>
+    <h1>GİZLİLİK POLİTİKASI</h1>
+    <p>Bu politika, <b>Zombi Katliamı</b> adlı Android oyunda ve tanıtım sayfasında hangi verilerin neden toplandığını, kimlerle paylaşıldığını ve verilerin üzerindeki haklarını açıklar.</p>
+    <div class="tarih">Son Güncelleme: 15 Aralık 2026 • Geçerlilik: Yayınlandığı tarihten itibaren</div>
+    <div class="toc">
+      <a href="#veriler">Toplanan Veriler</a><a href="#kullanim">Kullanım Amacı</a>
+      <a href="#ucuncu">Üçüncü Taraflar</a><a href="#online">Online Odalar</a>
+      <a href="#yas">Yaş & Çocuklar</a><a href="#haklar">Hakların & Silme</a>
+      <a href="#depolama">Depolama & Reklam</a><a href="#iletisim">İletişim</a>
+    </div>
+  </div>
+</header>
+
+<section id="veriler">
+  <div class="wrap">
+    <h2><span class="no">01</span> Toplanan Veriler</h2>
+    <p>Yalnızca oyunun çalışması, kaydın güvenliği ve rekabetin işlemesi için gerekli veriler toplanır. İzleme amacıyla konum (GPS), rehber, mikrofon veya kamera erişimi <b>kullanılmaz</b>.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th style="width:34%">Veri Grubu</th><th>Ne Tutulur</th><th style="width:22%">Nerede Saklanır</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Hesap bilgileri</b> <span class="tag">Firebase Auth</span></td>
+            <td>E-posta adresi ve şifre (sunucuda güvenli şekilde doğrulanır, düz metin depolanmaz); oyun içi isim (#etiket), şehir, cinsiyet, yaş, güvenlik sorusu cevabı, çevrimiçi durumu ve son görülme zamanı.</td>
+            <td>Firestore <b>users</b> koleksiyonu</td>
+          </tr>
+          <tr>
+            <td><b>Oyun ilerlemesi</b> <span class="tag">Kayıt</span></td>
+            <td>Oyun parası 💰, elmas 💎, sahip olunan silah/bıçak/bomba, ekipman yuvası, açık bölümler ve yıldızlar, zorluk seçimi, kapı/asker/kule yükseltmeleri, yetenekler, grafik ve ses ayarları.</td>
+            <td>Cihazda <b>localStorage</b> (<code>zk_&lt;uid&gt;</code>) + Firestore <b>zombi_kayit</b></td>
+          </tr>
+          <tr>
+            <td><b>Oyun istatistikleri</b> <span class="tag">İstatistik</span></td>
+            <td>Toplam öldürme, kafa vuruşu sayısı, devrilen boss, kazanılan/kaybedilen bölümler, kale rekoru, oyun süresi, en yüksek skor.</td>
+            <td>Profil verisi içinde <b>users</b> + <b>zombi_kayit</b></td>
+          </tr>
+          <tr>
+            <td><b>Liderlik puanları</b> <span class="tag gold">Sıralama</span></td>
+            <td>Skor, seviye (XP) ve öldürme sayısı; global ve arkadaş sıralamalarında görünür.</td>
+            <td>Firestore <b>zk_liderlik</b></td>
+          </tr>
+          <tr>
+            <td><b>Online oda verisi</b> <span class="tag red">Geçici</span></td>
+            <td>Odaya girilen kod, oyuncu adı, anlık konum/pozisyon, silah durumu ve oda durumu (bölüm, dalga, kapı canı). Yalnızca oda açıkken tutulur; ayrılınca kayıtlar silinir.</td>
+            <td>Firestore <b>zombi_odalar</b> / <b>oyuncular</b></td>
+          </tr>
+          <tr>
+            <td><b>Cihaz tanımlayıcı</b> <span class="tag">Güvenlik</span></td>
+            <td>Cihaz kilidi için cihaz kimliği (Android ID); tek cihazın hesapla eşleştirilmesinde kullanılır.</td>
+            <td>Firestore <b>cihaz_kayitlari</b></td>
+          </tr>
+          <tr>
+            <td><b>Ödeme kayıtları</b> <span class="tag gold">Google Play</span></td>
+            <td>Satın alma belirteci (purchase token) ve yüklenen elmas miktarı. <b>Kart numarası, CVV veya ödeme bilgileri bizim sistemimize geçmez;</b> ödeme Google Play üzerinden işlenir.</td>
+            <td>Uygulama içi tüketim kaydı + Google Play Billing</td>
+          </tr>
+          <tr>
+            <td><b>Reklam verisi</b> <span class="tag red">AdMob</span></td>
+            <td>Yalnızca ölünce "reklam izleyerek diril" seçeneğinde gösterilen ödüllü reklam için; uyumluluk (UMP) onay durumu ve standart reklam tanımlayıcıları.</td>
+            <td>Google AdMob / UMP</td>
+          </tr>
+          <tr>
+            <td><b>Arkadaşlar</b> <span class="tag">Sosyal</span></td>
+            <td>Arkadaş listesindeki hesap kimlikleri ve profillerin genel görünümü; Voxa Chat açılırken harici uygulamaya yalnızca kullanıcı adı iletilir.</td>
+            <td><b>users/arkadaslar</b> + <b>arkadaslik</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Toplamadığımız veriler:</b> GPS konumu, kişilerin rehberi, fotoğraf/medya dosyaları, mikrofon ve kamera kaydı, IP adresi profillemesi; bunlar oyunda toplanmaz.</div>
+  </div>
+</section>
+
+<section id="kullanim">
+  <div class="wrap">
+    <h2><span class="no">02</span> Veriler Nasıl Kullanılır?</h2>
+    <ul>
+      <li><b>Kayıt ve ilerleme:</b> Bölümler, yıldızlar, para ve elmas cihaz değiştirse bile buluta yedeklenir.</li>
+      <li><b>Hesap güvenliği:</b> Cihaz kilidi, çevrimdışı/çevrimiçi durumu ve yasaklı hesap bayrağı kötüye kullanımı önlemek için tutulur.</li>
+      <li><b>Rekabet:</b> Skor, seviye ve öldürme sıralamaları liderlik tablosunda kullanılır.</li>
+      <li><b>Online işbirliği:</b> Oda içindeki oyuncuların konumu ve kale durumu kurucu üzerinden senkronlanır.</li>
+      <li><b>Ödeme teslimi:</b> Google Play'den alınan elmasların hesaba işlenmesi ve kesintide yarım kalan satın alımın tamamlanması sağlanır.</li>
+      <li><b>Ödüllü reklam:</b> Sadece kullanıcı "reklam izleyerek diril" düğmesine bastığında reklam yüklenir; otomatik arka plan reklamı gösterilmez.</li>
+      <li><b>Hizmet iyileştirme:</b> Çökme ve bağlantı hataları, anonim hata kayıtları üzerinden giderilir; bu kayıtlar kişisel hesap verisiyle birleştirilmez.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ucuncu">
+  <div class="wrap">
+    <h2><span class="no">03</span> Üçüncü Taraf Hizmetler</h2>
+    <p>Oyun, aşağıdaki Google hizmetlerini kullanır; veriler bu hizmetlerin kendi gizlilik politikalarına göre işlenir.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Hizmet</th><th>Kullanım Amacı</th></tr></thead>
+        <tbody>
+          <tr><td><b>Firebase Authentication</b></td><td>E-posta/şifre ile kayıt ve giriş; hesap doğrulama.</td></tr>
+          <tr><td><b>Cloud Firestore</b></td><td>Kayıt, profil, liderlik ve oda verilerinin güvenli sunucuda saklanması.</td></tr>
+          <tr><td><b>Google Play Billing</b></td><td>Elmas paketlerinin güvenle satın alınması; satın alma tüketimi ve teslimatı.</td></tr>
+          <tr><td><b>Google AdMob</b></td><td>İsteğe bağlı ödüllü reklam (dirilme); UMP ile gizlilik onayı alınır.</td></tr>
+          <tr><td><b>Voxa Chat (harici)</b></td><td>Arkadaşlarla sohbet bağlantısı; uygulama açıldığında harici uygulamanın kendi politikası geçerlidir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Veriler reklam amaçlı üçüncü taraflara satılmaz; yalnızca oyunun çalışması için yukarıdaki hizmetlere aktarılır. Tanıtım web sayfası barındırma platformu üzerinden sunuluyorsa, platformun anonim ziyaret istatistikleri (sayfa görüntüleme, cihaz türü) toplayabilir; bunlar kişisel hesap verisi değildir.</p>
+  </div>
+</section>
+
+<section id="online">
+  <div class="wrap">
+    <h2><span class="no">04</span> Online Oda Verileri</h2>
+    <ul>
+      <li>Oda, kurucunun ürettiği kısa kodla açılır; misafirler bu kodu girerek katılır.</li>
+      <li>Oyundayken pozisyon, silah ve kale bilgileri anlık olarak Firestore'a yazılır; 45 saniye cevap vermeyen oyuncunun oda kaydı otomatik silinir.</li>
+      <li>Oda kapatıldığında veya oyuncu ayrıldığında oda içindeki oyuncu kayıtları temizlenir; kalıcı kişisel arşiv olarak saklanmaz.</li>
+      <li>Oda sohbeti metni saklanmaz; oyun içi iletişim yalnızca konum ve oyun durumudur.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="yas">
+  <div class="wrap">
+    <h2><span class="no">05</span> Yaş Sınırı ve Çocuklar</h2>
+    <div class="note warn">
+      <ul style="margin:0">
+        <li>Kayıt için yaş <b>en az 12</b> olmalıdır; 12 altı yaşta hesap oluşturulamaz.</li>
+        <li>15–17 yaş aralığında kayıt için <b>aile/veli izni</b> onayı alınır; 18 yaş üstünde bu onay zorunlu değildir.</li>
+        <li>Çocuklardan yaş dışında özel sağlık veya hassas kategori verisi toplanmaz.</li>
+        <li>Ebeveynler, çocuğun hesabının silinmesini bir sonraki bölümdeki haklar üzerinden talep edebilir.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="haklar">
+  <div class="wrap">
+    <h2><span class="no">06</span> Hakların ve Veri Silme</h2>
+    <p>Oyun içinden doğrudan iki silme seçeneği sunulur:</p>
+    <div class="card">
+      <dl class="kv">
+        <dt>🎮 Oyun verisini sil</dt>
+        <dd>Bölüm ilerlemesi, para, elmas, silahlar ve istatistikler silinir; <code>zombi_kayit</code>, <code>zk_liderlik</code> ve cihaz kaydı temizlenir, hesap kimliği korunur.</dd>
+        <dt>🔐 Hesabı tamamen sil</dt>
+        <dd>Şifre doğrulaması sonrası <code>users</code> kaydı, oyun verisi, liderlik ve cihaz kilidi silinir; işlem geri alınamaz.</dd>
+        <dt>📤 Veri talebi</dt>
+        <dd>Depolanan profil ve istatistik verilerinin dökümünü talep edebilirsin.</dd>
+        <dt>🚪 Çıkış yapma</dt>
+        <dd>Çıkış butonu cihazdaki oturumu kapatır; tekrar girilmeden hesap verisine cihazdan erişilmez.</dd>
+      </dl>
+    </div>
+    <ul>
+      <li><b>Reddetme:</b> Ödüllü reklam ve kişisel tercih bazı izinler reddedilebilir; reddetmek oyunu oynamaya engel olmaz, yalnızca ilgili özelliği kapatır.</li>
+      <li><b>Düzeltme:</b> İsim, etiket, şehir ve görünüm bilgileri profil ekranından güncellenir.</li>
+      <li>Silme işlemi Firebase sunucusunda gerçekleşir; yedekler belirli periyotlarda temizlenir.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="depolama">
+  <div class="wrap">
+    <h2><span class="no">07</span> Yerel Depolama, Reklam ve Güvenlik</h2>
+    <h3>Yerel kayıt</h3>
+    <p>İlerleme, cihazda <code>localStorage</code> içinde <code>zk_&lt;uid&gt;</code> anahtarıyla saklanır; bu veriler cihaz silinmeden kalır ve hesap bulutla eşitlenir. Çerez yerine uygulama içi bu yerel kayıt kullanılır; üçüncü taraf takip çerezi yerleştirilmez.</p>
+    <h3>Reklam onayı (UMP)</h3>
+    <p>Ödüllü reklam gösterilmeden önce Google'ın uyumluluk formu (UMP) ile tercih alınır; kullanıcı onay vermezse reklam yüklenmez, dirilme seçeneği kapanır.</p>
+    <h3>Güvenlik önlemleri</h3>
+    <ul>
+      <li>Şifreler Firebase kimlik doğrulama katmanında korunur; oyun koduna şifre düz metin olarak ulaşmaz.</li>
+      <li>Hesaplar cihaza kilitlenebilir; kötüye kullanımda hesap yasaklanabilir (<code>isBanned</code>).</li>
+      <li>Ödeme akışı Google Play güvencesindedir; uygulama ödeme bilgilerini işlemez.</li>
+      <li>Ağ trafiği güvenli bağlantı (Firebase/HTTPS) üzerinden yürür.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="degisiklik">
+  <div class="wrap">
+    <h2><span class="no">08</span> Politika Değişiklikleri</h2>
+    <p>Yeni özellikler (yeni dünya, paket, sosyal özellik) eklendikçe bu politika güncellenir; güncelleme oyun içinde veya bu sayfada tarih belirtilerek duyurulur. Önemli değişikliklerde ilk giriş sonrası kullanıcıdan güncel onay alınır.</p>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="wrap">
+    <h2><span class="no">09</span> İletişim</h2>
+    <div class="card">
+      <dl class="kv">
+        <dt>Destek kanalı</dt><dd>Oyun içindeki <b>Profil → Ayarlar</b> bölümü; hata, hesap ve silme talepleri buradan iletilir.</dd>
+        <dt>Hesap işlemleri</dt><dd>Silme ve şifre işlemleri oyun içi Hesap ekranından şifre doğrulamasıyla yapılır.</dd>
+        <dt>Konum</dt><dd>Uygulama sunucuları Firebase altyapısı üzerinden çalışır; kullanıcı verisi uygulamanın hizmet bölgesinde işlenir.</dd>
+      </dl>
+    </div>
+    <p>Bu metin bir oyun tanıtım/gizlilik belgesidir; gerçek yayın öncesinde geliştiricinin yasal adının ve destek e-postasının eklenmesi önerilir.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zombi Katliamı • Gizlilik Politikası</span>
+    <a href="https://my.dolawork.site/p/Vdi7hosfotOF13mg6kmlO0XFgpe/">Tanıtım Sayfasına Dön</a>
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* Hafif atmosfer canvas'ı: köz + sis parçacıkları */
+const c=document.getElementById('bgCanvas');
+function fit(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);
+ c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);
+ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return [r.width,r.height,x];}
+let P=[];function seed(){const [w,h]=fit();P=[];
+ for(let i=0;i<60;i++)P.push({x:Math.random()*w,y:Math.random()*h,s:.6+Math.random()*1.8,v:8+Math.random()*34,ph:Math.random()*6.28,red:Math.random()<.55});}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ const [w,h,x]=fit();x.clearRect(0,0,w,h);
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#07090f');g.addColorStop(1,'#140a12');
+ x.fillStyle=g;x.fillRect(0,0,w,h);
+ for(const p of P){p.y-=p.v*dt;p.ph+=dt;p.x+=Math.sin(p.ph)*.35;
+  if(p.y<-6){p.y=h+6;p.x=Math.random()*w;}
+  x.fillStyle=p.red?'rgba(255,80,100,.6)':'rgba(56,224,255,.45)';
+  x.fillRect(p.x,p.y,p.s,p.s);}
+ requestAnimationFrame(loop);}
+addEventListener('resize',seed);seed();requestAnimationFrame(loop);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll('section h2,.card,.note').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
