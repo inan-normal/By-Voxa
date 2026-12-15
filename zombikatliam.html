@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zombi Katliamı — Resmi Tanıtım Sitesi</title>
+<meta name="description" content="16 silah, 10 dünya, 30 bölüm, 10 boss ve elmas mağazası içeren 3B zombi savunma oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f; --bg2:#0c101a; --panel:#101522; --panel2:#151b2c; --line:rgba(255,255,255,.09);
+  --red:#ff2b4e; --red2:#a3132c; --cyan:#38e0ff; --gold:#f0c030; --toxic:#9dff4a; --violet:#c060ff;
+  --text:#e9edf5; --muted:#98a1b6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3,.display{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;letter-spacing:.04em}
+img,canvas{display:block}
+a{color:inherit;text-decoration:none}
+section{scroll-margin-top:86px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,9,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:"Bebas Neue";font-size:26px;color:#fff;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo b{color:var(--red)}
+.logo .sk{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--red),#5a0a18);display:grid;place-items:center;font-size:15px}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-size:13px;color:var(--muted);padding:7px 11px;border-radius:9px;font-weight:600}
+.nav-links a:hover{color:#fff;background:#ffffff0d}
+.nav-cta{background:linear-gradient(135deg,var(--red),#c1183a);padding:9px 16px;border-radius:10px;font-weight:800;font-size:13px;box-shadow:0 6px 18px #ff2b4e33}
+@media(max-width:860px){.nav-links{display:none}}
+/* ---------- hero ---------- */
+header#hero{position:relative;min-height:96vh;display:flex;align-items:center;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;padding:90px 0 60px;max-width:1180px;margin:0 auto;width:100%;padding-left:20px;padding-right:20px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.28em;color:var(--cyan);font-weight:800;text-transform:uppercase;border:1px solid #38e0ff33;background:#38e0ff0d;padding:7px 14px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--toxic);box-shadow:0 0 10px var(--toxic);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+#hero h1{font-size:clamp(52px,10vw,118px);line-height:.92;margin:18px 0 10px;text-shadow:5px 0 #ff2b4e33,-5px 0 #38e0ff22}
+#hero h1 .r{color:var(--red)}
+.hero-sub{max-width:560px;color:var(--muted);font-size:16px;line-height:1.65}
+.hero-sub b{color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.18s}
+.btn-red{background:linear-gradient(135deg,var(--red),#b31234);box-shadow:0 10px 28px #ff2b4e38}
+.btn-red:hover{transform:translateY(-2px)}
+.btn-ghost{background:#ffffff0d;border-color:var(--line);color:#fff}
+.btn-ghost:hover{background:#ffffff16}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:920px}
+.stat{background:#0c111ce6;border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
+.stat b{font-family:"Bebas Neue";font-size:34px;color:#fff;display:block;line-height:1}
+.stat b em{font-style:normal;color:var(--red)}
+.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:860px){.stats{grid-template-columns:repeat(3,1fr)}}
+/* ---------- section baslik ---------- */
+.sec{padding:78px 0}
+.sec.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:34px}
+.sec-head .tag{color:var(--red);font-weight:800;font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(34px,5vw,52px);margin-top:8px}
+.sec-head p{color:var(--muted);max-width:640px;margin-top:10px;line-height:1.6}
+/* ---------- nasil calisir ---------- */
+.wavebox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:30px}
+.wavebox canvas{width:100%;height:130px}
+.wavebox .cap{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:6px 6px 0;letter-spacing:.08em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--red),transparent)}
+.step .no{font-family:"Bebas Neue";font-size:38px;color:var(--red);opacity:.85}
+.step h3{font-size:23px;margin:8px 0 8px;letter-spacing:.05em}
+.step p{color:var(--muted);font-size:14px;line-height:1.55}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid var(--line);background:#ffffff08;border-radius:999px;padding:9px 16px;font-size:13px;color:#cfd6e6}
+.chip b{color:var(--cyan)}
+/* ---------- ozellikler ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.feat .ic{font-size:26px;width:52px;height:52px;display:grid;place-items:center;border-radius:13px;background:#ffffff0a;border:1px solid var(--line);margin-bottom:14px}
+.feat h3{font-size:20px;margin-bottom:8px;letter-spacing:.04em}
+.feat p{color:var(--muted);font-size:13.5px;line-height:1.55}
+@media(max-width:980px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+/* ---------- haritalar ---------- */
+.worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.world{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+.world:hover{transform:translateY(-4px);border-color:#38e0ff33}
+.world canvas{width:100%;height:132px}
+.world .bd{padding:16px}
+.world .rk{display:flex;justify-content:space-between;align-items:center}
+.world h3{font-size:23px;letter-spacing:.04em}
+.world .bolum{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.1em}
+.world .boss{margin-top:10px;padding:10px 12px;border-radius:11px;background:#ff2b4e0d;border:1px solid #ff2b4e26}
+.world .boss b{color:#ff8ba0;font-size:13.5px;display:block}
+.world .boss small{color:var(--muted);font-size:12px;line-height:1.45;display:block;margin-top:3px}
+@media(max-width:980px){.worlds{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.worlds{grid-template-columns:1fr}}
+/* ---------- silahlar ---------- */
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.legend span{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.legend b{color:var(--gold)}
+.guns{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gun{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.gun.prem{border-color:#f0c03044;background:linear-gradient(180deg,#f0c0300d,var(--panel) 55%)}
+.gun canvas{width:100%;height:78px;margin-bottom:8px}
+.gun .nm{font-weight:800;font-size:14.5px}
+.gun .tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.tag.p{background:#f0c03022;color:var(--gold)}
+.tag.b{background:#38e0ff18;color:var(--cyan)}
+.gun .pr{font-size:12.5px;color:var(--gold);font-weight:700;margin:5px 0 9px}
+.gun .pr.free{color:var(--muted)}
+.bar{height:5px;background:#ffffff0d;border-radius:99px;margin:5px 0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--red))}
+.barlab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.secondary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.sec2{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sec2 h3{font-size:18px;margin-bottom:12px;color:var(--cyan)}
+.pill{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;font-size:13.5px;background:#ffffff05}
+.pill small{color:var(--muted)}
+@media(max-width:980px){.guns{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.secondary{grid-template-columns:1fr}}
+/* ---------- elmas ---------- */
+#elmasHero{width:100%;height:230px}
+.pkg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.pkg{background:linear-gradient(180deg,#1a2033,var(--panel));border:1px solid #38e0ff26;border-radius:18px;padding:22px 18px;text-align:center;position:relative;transition:.2s}
+.pkg:hover{transform:translateY(-4px)}
+.pkg.hot{border-color:var(--gold)}
+.pkg .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1200;font-size:10.5px;font-weight:800;padding:3px 12px;border-radius:999px;letter-spacing:.08em}
+.pkg .dm{font-family:"Bebas Neue";font-size:46px;color:var(--cyan);line-height:1}
+.pkg .dm small{font-size:18px}
+.pkg h3{margin:8px 0 4px;font-size:21px}
+.pkg p{color:var(--muted);font-size:12.5px}
+.pkg .buy{margin-top:14px;display:inline-block;background:#38e0ff14;border:1px solid #38e0ff44;color:var(--cyan);font-weight:800;font-size:12.5px;padding:9px 16px;border-radius:10px}
+@media(max-width:900px){.pkg-row{grid-template-columns:repeat(2,1fr)}}
+.excl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center}
+.ex .eic{font-size:30px}
+.ex b{display:block;font-size:14.5px}
+.ex small{color:var(--muted);font-size:12px;display:block;margin-top:3px;line-height:1.45}
+.ex .cost{margin-left:auto;font-family:"Bebas Neue";color:var(--cyan);font-size:22px;white-space:nowrap}
+.note{margin-top:22px;border-left:3px solid var(--gold);background:#f0c0300a;padding:14px 18px;border-radius:0 12px 12px 0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.note b{color:var(--gold)}
+@media(max-width:980px){.excl{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.excl{grid-template-columns:1fr}}
+/* ---------- savunma ---------- */
+.def-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.def{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.def h3{font-size:21px;margin-bottom:6px}
+.def .sub{color:var(--muted);font-size:12.5px;margin-bottom:16px}
+.drow{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#ffffff05}
+.drow canvas{width:58px;height:64px;flex:none}
+.drow b{font-size:13.5px;display:block}
+.drow small{color:var(--muted);font-size:11.5px}
+.drow .p{margin-left:auto;color:var(--gold);font-weight:800;font-size:12.5px;white-space:nowrap}
+@media(max-width:980px){.def-grid{grid-template-columns:1fr}}
+/* ---------- topluluk ---------- */
+.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.c-card .ic{font-size:30px;margin-bottom:12px}
+.c-card h3{font-size:22px;margin-bottom:10px}
+.c-card p{color:var(--muted);font-size:13.5px;line-height:1.6}
+.c-card ul{margin-top:12px;list-style:none}
+.c-card li{padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:#cfd6e6}
+.c-card li b{color:var(--cyan)}
+@media(max-width:900px){.comm{grid-template-columns:1fr}}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:38px 0 60px;color:var(--muted);font-size:12.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer .logo{font-size:22px}
+/* reveal: varsayılan görünür; animasyon yalnızca gözlenince oynar */
+.rev{opacity:1}
+.rev.on{animation:rise .65s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#hero"><span class="sk">🧟</span>ZOMBİ <b>KATLİAMI</b></a>
+    <div class="nav-links">
+      <a href="#nasil">Nasıl Çalışır</a>
+      <a href="#ne">Özellikler</a>
+      <a href="#haritalar">Haritalar</a>
+      <a href="#silahlar">Silahlar</a>
+      <a href="#elmas">Elmas Mağazası</a>
+      <a href="#savunma">Savunma</a>
+      <a href="#topluluk">Topluluk</a>
+    </div>
+    <a class="nav-cta" href="#elmas">💎 Premium</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-in">
+    <span class="kicker"><i></i> 3B Zombi Savunma • Mobil • Çevrimiçi İşbirliği</span>
+    <h1>ZOMBİ<br><span class="r">KATLİAMI</span></h1>
+    <p class="hero-sub">Kalenin kapısını tut. <b>16 silahla</b> dalgaları biç, <b>10 dünya</b> boyunca <b>30 bölümde</b> boss'ları devir, arkadaşlarınla <b>4 kişilik odada</b> hayatta kal.</p>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#nasil">⚔ Oyun Nasıl Çalışır</a>
+      <a class="btn btn-ghost" href="#silahlar">🔫 Silahları Gör</a>
+    </div>
+    <div class="stats" id="heroStats">
+      <div class="stat"><b><em data-target="16">0</em></b><span>Ateşli Silah</span></div>
+      <div class="stat"><b><em data-target="10">0</em></b><span>Dünya / Harita</span></div>
+      <div class="stat"><b><em data-target="30">0</em></b><span>Bölüm</span></div>
+      <div class="stat"><b><em data-target="10">0</em></b><span>Boss</span></div>
+      <div class="stat"><b><em data-target="6">0</em></b><span>Zombi Sınıfı</span></div>
+      <div class="stat"><b><em data-target="4">0</em></b><span>Kişilik Online</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== NASIL ÇALIŞIR ===== -->
+<section id="nasil" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="tag">Oyun Döngüsü</div>
+      <h2>Nasıl Çalışır?</h2>
+      <p>Her bölüm, dalga dalga gelen zombilerin kale kapısına ulaşmadan önce imha edilmesi üzerine kurulu. Kazandığın para ve elmaslarla kaleni her tur daha sağlam yaparsın.</p>
+    </div>
+    <div class="wavebox rev">
+      <div class="cap"><span>Dalga yoğunluğu — bölüm ilerledikçe sürü büyür</span><span>☠ Boss dalgaları: 3 / 6 / 9…</span></div>
+      <canvas id="waveCanvas"></canvas>
+    </div>
+    <div class="steps">
+      <div class="step rev"><div class="no">01</div><h3>Hesabını Kur, Gir</h3><p>Firebase ile e-posta/şifre hesabı aç ya da misafir oyna; kaydın buluta yedeklenir, cihaz kilidiyle güvende kalır.</p></div>
+      <div class="step rev"><div class="no">02</div><h3>Bölüm & Zorluk Seç</h3><p>10 dünya, 30 bölüm. Kolay / Orta / Zor seç; zor mod zombileri güçlendirir ama ödülü artırır.</p></div>
+      <div class="step rev"><div class="no">03</div><h3>Dalgayı Durdur</h3><p>Zombiler kapıya yürür; nişan al, kafa vuruşu yap, uzuvlarını kopar. Bıçak, bomba ve molotof seni yakın mesafede kurtarır.</p></div>
+      <div class="step rev"><div class="no">04</div><h3>Kaleyi Güçlendir</h3><p>Kazandığın 💰 ile kapı, duvar, dikenli tel, lazer kule ve asker al; yetenek kuşan. Kapıyı açıp kapatan fiziksel kanatlar var.</p></div>
+      <div class="step rev"><div class="no">05</div><h3>Boss'u Devir</h3><p>Her dünyanın kendine has boss'u kapıya vurur, moloz/buz/varil fırlatır. Devir, yıldızı kap, sonraki dünyanın kilidini aç.</p></div>
+      <div class="step rev"><div class="no">06</div><h3>Seviye Atla, Arkadaşla Oyna</h3><p>XP ve seviye, global liderlik, günlük görevler; oda koduyla 4 kişilik online savunma kur. Ölürsen reklamla veya parayla diril.</p></div>
+    </div>
+    <div class="tech rev">
+      <span class="chip"><b>Motor:</b> Three.js / WebGL 3B</span>
+      <span class="chip"><b>Fizik:</b> Özel çarpışma & kapı motoru</span>
+      <span class="chip"><b>Uygulama:</b> Kotlin + Jetpack Compose WebView</span>
+      <span class="chip"><b>Veri:</b> Firebase Auth + Firestore</span>
+      <span class="chip"><b>Ödeme:</b> Google Play Billing</span>
+      <span class="chip"><b>Reklam:</b> AdMob ödüllü reklamlar</span>
+      <span class="chip"><b>Ses:</b> Web Audio sentezli efekt & müzik</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NE YAPILIR / ÖZELLİKLER ===== -->
+<section id="ne" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="tag">Neler Var?</div>
+      <h2>Ne Yapılır?</h2>
+      <p>Saf dalga savunmasından fazlası: yükseltme ağacı, boss mücadeleleri, ekonomi, sosyal liderlik ve online işbirliği tek oyunda.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat rev"><div class="ic">🧟</div><h3>Zombi Çeşitleri</h3><p>Yürüyen, Koşucu, Tank, Patlayan, Tüküren ve Patron; yeni dünyalarda Mumya, Robot, Uzaylı, Mantar Mutantı ve Gölge Şövalye.</p></div>
+      <div class="feat rev"><div class="ic">🔫</div><h3>Geniş Silah Cephaneliği</h3><p>Tabancadan Minigun'a, Keskin Nişancıdan Plazma Tüfeğine; her silahın geri tepme, delme ve uzuv koparma gücü ayrı.</p></div>
+      <div class="feat rev"><div class="ic">🏰</div><h3>Kale Kuşanması</h3><p>5 kademe kapı, yükseltilebilir duvar, 3 seviye dikenli tel, 4 köşede lazer kule ve 4 tip asker (en fazla 6).</p></div>
+      <div class="feat rev"><div class="ic">🗺</div><h3>10 Atmosferik Dünya</h3><p>Mezarlıktan Cehenneme, Siber Şehirden Karanlık Boyut'a; her dünyanın kendi gökyüzü, sis, zombi ve boss'u var.</p></div>
+      <div class="feat rev"><div class="ic">🎯</div><h3>Nişan & Fizik Detayı</h3><p>Kafa vuruşu yardımı, dürbün yakınlaştırma, mermi delik izi, uzuv koparma ve kanlı sahne detayları.</p></div>
+      <div class="feat rev"><div class="ic">💎</div><h3>Premium & Görevler</h3><p>Elmasla özel silah, yetenek ve saldırı dronu; günlük görevler, seri ödül ve XP seviye sistemi.</p></div>
+      <div class="feat rev"><div class="ic">🧑‍🤝‍🧑</div><h3>Online Oda Sistemi</h3><p>Oda koduyla 4 oyuncuya kadar birlikte savunma; kurucu dünyayı senkronize eder, herkes aynı dalgayı yaşar.</p></div>
+      <div class="feat rev"><div class="ic">🏆</div><h3>Liderlik & Profil</h3><p>Skor, seviye ve öldürme sıralamaları; öldürme, kafa vuruşu, boss ve kale rekorlarını içeren istatistik profili.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HARİTALAR ===== -->
+<section id="haritalar" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="tag">Harita Dünyaları</div>
+      <h2>10 Dünya • 30 Bölüm</h2>
+      <p>Her dünya 3 bölümden oluşur; 3. bölüm dünya boss'uyla biter. Kartlardaki canlı canvaslar her dünyanın atmosferini temsil eder.</p>
+    </div>
+    <div class="worlds" id="worldGrid"></div>
+  </div>
+</section>
+
+<!-- ===== SİLAHLAR ===== -->
+<section id="silahlar" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="tag">Cephanelik</div>
+      <h2>16 Ateşli Silah</h2>
+      <p>8 temel silah oyun parasıyla, 8 özel silah rozetli mağazadan alınır; altın etiketliler elmasla satılır. Her karttaki silah simi canvas üzerinde prosedürel çizilir.</p>
+    </div>
+    <div class="legend rev">
+      <span>🔵 <b>Temel</b> — oyun parası 💰</span>
+      <span>🟡 <b>Özel</b> — para veya 💎 elmas</span>
+      <span>⚔ 3 bıçak · 💣 3 el bombası türü</span>
+    </div>
+    <div class="guns" id="gunGrid"></div>
+    <div class="secondary">
+      <div class="sec2 rev">
+        <h3>⚔ Yakın Dövüş Bıçakları</h3>
+        <div class="pill"><span>🔪 Çakı</span><small>Hasar 70 · varsayılan</small></div>
+        <div class="pill"><span>🪓 Balta</span><small>Hasar 170 · 1.500 💰</small></div>
+        <div class="pill"><span>🗡 Katana</span><small>Hasar 260 · 4.200 💰</small></div>
+      </div>
+      <div class="sec2 rev">
+        <h3>💣 Atılabilir Silahlar</h3>
+        <div class="pill"><span>💣 El Bombası</span><small>Büyük patlama hasarı · 120 💰</small></div>
+        <div class="pill"><span>🔥 Molotof</span><small>Yerde 6 sn yanan ateş · 180 💰</small></div>
+        <div class="pill"><span>❄ Buz Bombası</span><small>Zombileri 5 sn dondurur · 150 💰</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ELMAS MAĞAZASI ===== -->
+<section id="elmas" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="tag">Premium Mağaza</div>
+      <h2>Elmas Mağazası</h2>
+      <p>Elmas yalnızca Google Play üzerinden gerçek parayla alınır; uygulama içi güvenli ödemeyle tüketilebilir paketler olarak hesabına yüklenir.</p>
+    </div>
+    <canvas id="elmasHero"></canvas>
+    <div class="pkg-row" id="pkgRow"></div>
+    <h3 style="font-size:24px;margin:34px 0 6px" class="rev">💎 Elmasla Alınan Özel İçerikler</h3>
+    <p class="rev" style="color:var(--muted);font-size:13.5px">Özel silahlar, aktif yetenekler ve yanında uçan saldırı dronu.</p>
+    <div class="excl" id="exGrid"></div>
+    <div class="note rev">
+      <b>Ödeme ve teslimat:</b> Paketler Google Play Billing ile satılır, satın alma anında tüketilir; internet kesilse bile tamamlanan ödemeler açılışta teslim edilir. Fiyatlar bulunduğun ülkeye göre Play Store'da gösterilir. Ölünce <b>ödüllü reklam izleyerek ücretsiz dirilebilir</b> ya da 200 💰 ile yeniden doğulur.
+    </div>
+  </div>
+</section>
+
+<!-- ===== SAVUNMA ===== -->
+<section id="savunma" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="tag">Kale Yükseltmeleri</div>
+      <h3 style="font-size:22px;margin-bottom:4px">Savunma Sistemi</h3>
+      <p>Kapı canı, asker hasarı, tel yavaşlatması ve kule hasarı — hepsi dalga öncesi mağazadan yükseltilir.</p>
+    </div>
+    <div class="def-grid">
+      <div class="def rev">
+        <h3>🚪 Kapılar (5 Kademe)</h3>
+        <div class="sub">Her kademe daha çok can; fiziksel menteşeli kanatlar zombileri iter.</div>
+        <div id="doorList"></div>
+      </div>
+      <div class="def rev">
+        <h3>🪖 Askerler (En Fazla 6)</h3>
+        <div class="sub">Yanında savaşan birimler; menzil ve hasar tipe göre değişir.</div>
+        <div id="soldierList"></div>
+      </div>
+      <div class="def rev">
+        <h3>🛡 Teller & Lazer Kuleler</h3>
+        <div class="sub">Tel zombiyi yavaşlatıp hasar verir; 4 köşedeki kuleler otomatik ateş eder.</div>
+        <div id="towerList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOPLULUK ===== -->
+<section id="topluluk" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="tag">Hesap & Sosyal</div>
+      <h2>Online Topluluk</h2>
+    </div>
+    <div class="comm">
+      <div class="c-card rev">
+        <div class="ic">🚪</div>
+        <h3>4 Kişilik Oda</h3>
+        <p>Kurucu oda kodunu üretir, misafir kodu girer; dünya durumu ve kale verisi anlık senkronlanır.</p>
+        <ul>
+          <li><b>Roller:</b> Kurucu / Misafir</li>
+          <li><b>Senkron:</b> Dalga, kapı canı, boss olayları</li>
+          <li><b>Yok sayılma:</b> 45 sn cevap vermeyen oyuncu düşer</li>
+        </ul>
+      </div>
+      <div class="c-card rev">
+        <div class="ic">🏆</div>
+        <h3>Liderlik Tabloları</h3>
+        <p>Firestore üzerinden üç ayrı sıralama; profilinde en iyi 10 maç ve son sonuçlar saklanır.</p>
+        <ul>
+          <li><b>Skor</b> — bölüm puanları</li>
+          <li><b>Seviye</b> — XP ile yükselme</li>
+          <li><b>Öldürme</b> — toplam zombi sayısı</li>
+        </ul>
+      </div>
+      <div class="c-card rev">
+        <div class="ic">🔐</div>
+        <h3>Hesap Güvenliği</h3>
+        <p>Firebase kimlik doğrulama, cihaz kilidi, yasaklı hesap bayrağı ve veri silme hakları.</p>
+        <ul>
+          <li><b>Kayıt:</b> ≥12 yaş, 15–17'de aile izni</li>
+          <li><b>Profil:</b> isim, etiket, il, cinsiyet, yaş</li>
+          <li><b>Arkadaşlar:</b> liste + Voxa Chat bağlantısı</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#hero"><span class="sk">🧟</span>ZOMBİ <b>KATLİAMI</b></a>
+    <span>Bu sayfa oyunun tanıtım içeriğidir; silah, dünya ve ekonomik veriler oyunun kaynak dosyalarından derlenmiştir.</span>
+    <span>Three.js • Kotlin • Firebase • Google Play • AdMob</span>
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   CANVAS MOTORU: tek rAF döngüsü, kayıtlı çizim işleri,
+   görünmeyen kanvaslar durur (performans), DPR ölçekleme.
+============================================================ */
+const jobs=[];
+function fit(c){
+  const r=c.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,1.5);
+  const w=Math.max(1,Math.round(r.width*d)), h=Math.max(1,Math.round(r.height*d));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+  const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0);
+  return [r.width,r.height,x];
+}
+function register(c,draw,on){ const j={c,draw,on:!!on}; jobs.push(j); return j; }
+const staticDraws=[];
+function staticDraw(c,draw){ staticDraws.push({c,draw}); draw(); }
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  for(const j of jobs){ if(j.on) j.draw(now/1000,dt); }
+  requestAnimationFrame(loop);
+}
+const io=new IntersectionObserver(es=>{ for(const e of es){ const j=jobs.find(q=>q.c===e.target); if(j) j.on=e.isIntersecting; } },{rootMargin:'80px'});
+
+/* ---------- ortak yardımcılar ---------- */
+const R=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[(Math.random()*a.length)|0];
+
+/* ================= HERO CANVAS ================= */
+(()=>{
+  const c=document.getElementById('heroCanvas');
+  let W,H;
+  const fog=[], embers=[], drops=[], zombies=[];
+  function seed(){
+    W=c.getBoundingClientRect().width; H=c.getBoundingClientRect().height;
+    fog.length=0;embers.length=0;drops.length=0;zombies.length=0;
+    for(let i=0;i<9;i++) fog.push({x:R(0,W),y:R(H*.45,H*.95),w:R(120,320),h:R(18,46),s:R(4,14),o:R(.05,.14)});
+    for(let i=0;i<70;i++) embers.push({x:R(0,W),y:R(0,H),s:R(.6,2.2),v:R(12,42),ph:R(0,6.28)});
+    for(let i=0;i<14;i++) drops.push({x:R(0,W),y:R(0,H),s:R(1.5,3.2),v:R(60,140)});
+    for(let i=0;i<7;i++) zombies.push(newZ());
+  }
+  function newZ(){ return {x:R(W*.08,W*.92), y:H*.72+R(-20,60), s:R(.55,1.15), ph:R(0,6.28), sp:R(6,16), eye:Math.random()<.5?'#ff4455':'#38e0ff'}; }
+  let flash=0;
+  function draw(t,dt){
+    const [w,h,x]=fit(c); W=w;H=h;
+    const g=x.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,'#05070d'); g.addColorStop(.55,'#0b101c'); g.addColorStop(1,'#160a10');
+    x.fillStyle=g; x.fillRect(0,0,w,h);
+    // ay
+    const mx=w*.78,my=h*.2,mr=Math.min(w,h)*.09;
+    const mg=x.createRadialGradient(mx,my,mr*.2,mx,my,mr*3.4);
+    mg.addColorStop(0,'#d8e6ff2e'); mg.addColorStop(1,'transparent');
+    x.fillStyle=mg; x.fillRect(mx-mr*4,my-mr*4,mr*8,mr*8);
+    x.fillStyle='#cdd8ec'; x.beginPath(); x.arc(mx,my,mr,0,7); x.fill();
+    x.fillStyle='#0b101c'; x.beginPath(); x.arc(mx-mr*.3,my-mr*.2,mr*.85,0,7); x.fill();
+    // zemin ızgarası (perspektif)
+    x.strokeStyle='#ff2b4e14'; x.lineWidth=1;
+    const gy=h*.72;
+    for(let i=0;i<9;i++){ const y=gy+i*i*1.6; x.beginPath(); x.moveTo(0,y); x.lineTo(w,y); x.stroke(); }
+    for(let i=-8;i<=8;i++){ x.beginPath(); x.moveTo(w/2+i*22,gy); x.lineTo(w/2+i*150,h); x.stroke(); }
+    // uzak silüetler (mezar taşları / harabe)
+    x.fillStyle='#0a0d15';
+    for(let i=0;i<16;i++){ const bx=(i/15)*w + Math.sin(i)*20; const bh=18+((i*37)%40); x.fillRect(bx-5,gy-bh,10,bh); x.fillRect(bx-9,gy-bh-7,18,7); }
+    // sis bantları
+    for(const f of fog){ f.x+=f.s*dt; if(f.x-f.w>w) f.x=-f.w;
+      const fg=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.w/2);
+      fg.addColorStop(0,'rgba(150,170,210,'+f.o+')'); fg.addColorStop(1,'transparent');
+      x.fillStyle=fg; x.fillRect(f.x-f.w/2,f.y-f.h,f.w,f.h*2);
+    }
+    // zombiler
+    for(const z of zombies){
+      z.ph+=dt*2; z.x+=Math.sin(z.ph*.6)*.25;
+      const bob=Math.sin(z.ph)*3;
+      x.save(); x.translate(z.x,z.y+bob); x.scale(z.s,z.s);
+      x.fillStyle='#07090e';
+      x.fillRect(-9,-58,18,34); // govde
+      x.fillRect(-8,-74,16,16); // kafa
+      x.fillRect(-11,-26,6,22); x.fillRect(5,-26,6,22); // kollar sarkık
+      x.fillRect(-7,-24,6,24); x.fillRect(1,-24,6,24); // bacaklar
+      x.fillStyle=z.eye; x.fillRect(-4,-70,3,3); x.fillRect(2,-70,3,3);
+      x.restore();
+      if(Math.random()<.002) Object.assign(z,newZ());
+    }
+    // közler
+    for(const e of embers){ e.y-=e.v*dt; e.ph+=dt; e.x+=Math.sin(e.ph)*.4;
+      if(e.y<0){e.y=H;e.x=R(0,W);}
+      x.fillStyle='rgba(255,'+(120+((e.v|0)%80))+',60,.75)';
+      x.fillRect(e.x,e.y,e.s,e.s);
+    }
+    // kan damlaları
+    for(const d of drops){ d.y+=d.v*dt; if(d.y>H){d.y=-6;d.x=R(0,W);}
+      x.fillStyle='rgba(255,43,78,.55)'; x.beginPath(); x.arc(d.x,d.y,d.s,0,7); x.fill();
+    }
+    // rastgele namlu parlaklığı
+    if(Math.random()<.012) flash=.18;
+    if(flash>0){ flash-=dt; const fx=R(w*.2,w*.8),fy=h*.78;
+      const fg=x.createRadialGradient(fx,fy,0,fx,fy,40);
+      fg.addColorStop(0,'rgba(255,230,150,.5)'); fg.addColorStop(1,'transparent');
+      x.fillStyle=fg; x.fillRect(fx-40,fy-40,80,80);
+    }
+    // vignette
+    const v=x.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,h*.85);
+    v.addColorStop(0,'transparent'); v.addColorStop(1,'rgba(0,0,0,.55)');
+    x.fillStyle=v; x.fillRect(0,0,w,h);
+  }
+  seed(); addEventListener('resize',seed);
+  register(c,draw,true);
+  io.observe(c);
+})();
+
+/* ================= DALGA EĞRİSİ (nasıl çalışır) ================= */
+(()=>{
+  const c=document.getElementById('waveCanvas');
+  let scan=0;
+  function draw(t,dt){
+    const [w,h,x]=fit(c); scan+=dt*40;
+    x.clearRect(0,0,w,h);
+    const n=40, pts=[];
+    for(let i=0;i<n;i++){
+      const u=i/(n-1);
+      let v=.25+.18*Math.sin(u*9)+.12*Math.sin(u*23+1);
+      if(i%8===7) v=.95; // boss spike
+      v=Math.max(.12,Math.min(1,v));
+      pts.push([u*w,h-12-v*(h-34)]);
+    }
+    const gr=x.createLinearGradient(0,0,0,h);
+    gr.addColorStop(0,'rgba(255,43,78,.55)'); gr.addColorStop(1,'rgba(255,43,78,0)');
+    x.beginPath(); x.moveTo(0,h); pts.forEach(p=>x.lineTo(p[0],p[1])); x.lineTo(w,h); x.closePath();
+    x.fillStyle=gr; x.fill();
+    x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));
+    x.strokeStyle='#ff5c76'; x.lineWidth=2; x.stroke();
+    // boss noktaları
+    pts.forEach((p,i)=>{ if(i%8===7){ x.fillStyle='#ff2b4e'; x.beginPath(); x.arc(p[0],p[1],5,0,7); x.fill();
+      x.fillStyle='#ffd9de'; x.font='10px Rubik'; x.textAlign='center'; x.fillText('☠',p[0],p[1]-9); }});
+    // tarama çizgisi
+    const sx=scan%w;
+    x.strokeStyle='rgba(56,224,255,.4)'; x.beginPath(); x.moveTo(sx,8); x.lineTo(sx,h-12); x.stroke();
+  }
+  register(c,draw,true); io.observe(c);
+})();
+
+/* ================= DÜNYA KARTLARI ================= */
+const WORLDS=[
+ {ad:'Mezarlık',boss:'Mezar Efendisi',g:'Ölüleri topraktan çağırır',motif:'fog',sky:['#0a1018','#1f2a1c'],ac:'#9db4ff',bol:'Bölüm 1–3'},
+ {ad:'Terk Şehir',boss:'Yıkıcı',g:'Kapıya çok sert vurur, moloz fırlatır',motif:'rain',sky:['#1a1c24','#2b2c30'],ac:'#ffe2b8',bol:'Bölüm 4–6'},
+ {ad:'Fabrika',boss:'Demir Kasap',g:'Varil atar, zırhını kapatır',motif:'spark',sky:['#14100c','#34302a'],ac:'#ffc98a',bol:'Bölüm 7–9'},
+ {ad:'Karlı Orman',boss:'Buz Devi',g:'Buz yağdırır ve seni yavaşlatır',motif:'snow',sky:['#8fa3b8','#dfe8f2'],ac:'#ffffff',bol:'Bölüm 10–12'},
+ {ad:'Cehennem',boss:'Cehennem Lordu',g:'Ateş yağdırır, surun üstünden atlar',motif:'ember',sky:['#240604','#2a1210'],ac:'#ff7a50',bol:'Bölüm 13–15'},
+ {ad:'Kızgın Çöl',boss:'Lanetli Firavun',g:'Mumyaları kumdan çağırır',motif:'sand',sky:['#b8804a','#c2a060'],ac:'#fff0c0',bol:'Bölüm 16–18'},
+ {ad:'Siber Şehir',boss:'Titan-X',g:'Çelik yumrukla kapıyı ezer',motif:'cyber',sky:['#12062c','#12121c'],ac:'#40e0ff',bol:'Bölüm 19–21'},
+ {ad:'Uzay Üssü',boss:'Kovan Kraliçesi',g:'Asit varili atar, kabuğunu kapatır',motif:'space',sky:['#020208','#3a404c'],ac:'#60ff90',bol:'Bölüm 22–24'},
+ {ad:'Zehirli Orman',boss:'Mantar Ana',g:'Donduran sporlar yağdırır',motif:'spore',sky:['#26381a','#26341a'],ac:'#a0ff40',bol:'Bölüm 25–27'},
+ {ad:'Karanlık Boyut',boss:'Ölüm Meleği',g:'Ateş yağdırır, surun üstünden atlar',motif:'portal',sky:['#14002a','#180a28'],ac:'#c060ff',bol:'Bölüm 28–30'}
+];
+(()=>{
+  const grid=document.getElementById('worldGrid');
+  WORLDS.forEach((w,i)=>{
+    const card=document.createElement('div'); card.className='world rev';
+    card.innerHTML='<canvas id="wc'+i+'"></canvas><div class="bd"><div class="rk"><h3>'+w.ad+'</h3><span class="bolum">'+w.bol+'</span></div>'+
+      '<div class="boss"><b>☠ '+w.boss+'</b><small>'+w.g+'</small></div></div>';
+    grid.appendChild(card);
+    const c=card.querySelector('canvas');
+    const P=[]; for(let k=0;k<26;k++) P.push({x:R(0,1),y:R(0,1),s:R(.5,2),v:R(8,40),ph:R(0,6.28)});
+    function draw(t,dt){
+      const [w2,h2,x]=fit(c);
+      const g=x.createLinearGradient(0,0,0,h2); g.addColorStop(0,w.sky[0]); g.addColorStop(1,w.sky[1]);
+      x.fillStyle=g; x.fillRect(0,0,w2,h2);
+      x.fillStyle='rgba(0,0,0,.35)'; x.fillRect(0,h2*.78,w2,h2*.22);
+      const m=w.motif;
+      for(const p of P){
+        if(m==='snow'){ p.y+=p.v*dt*.4; p.x+=Math.sin(p.ph)*.2; if(p.y>1){p.y=0;p.x=R(0,1);} x.fillStyle='rgba(255,255,255,.8)'; x.beginPath(); x.arc(p.x*w2,p.y*h2,p.s,0,7); x.fill(); }
+        else if(m==='rain'){ p.y+=p.v*1.6*dt; if(p.y>1){p.y=0;p.x=R(0,1);} x.strokeStyle='rgba(180,200,230,.4)'; x.lineWidth=1; x.beginPath(); x.moveTo(p.x*w2,p.y*h2); x.lineTo(p.x*w2-2,p.y*h2+9); x.stroke(); }
+        else if(m==='ember'||m==='spark'){ p.y-=p.v*dt; p.x+=Math.sin(p.ph)*.5; if(p.y<0){p.y=1;p.x=R(0,1);} x.fillStyle=m==='ember'?'rgba(255,120,60,.8)':'rgba(255,210,120,.85)'; x.fillRect(p.x*w2,p.y*h2,p.s,p.s); }
+        else if(m==='sand'){ p.x+=p.v*dt; p.y+=Math.sin(p.ph)*.1; if(p.x>1){p.x=0;p.y=R(0,1);} x.fillStyle='rgba(240,210,150,.5)'; x.fillRect(p.x*w2,p.y*h2,p.s+1,p.s); }
+        else if(m==='fog'){ p.x+=p.v*.05*dt; if(p.x>1.2)p.x=-.2; x.fillStyle='rgba(160,180,210,.10)'; x.beginPath(); x.ellipse(p.x*w2,(p.y*.4+.6)*h2,34,9,0,0,7); x.fill(); }
+        else if(m==='cyber'){ p.x+=p.v*dt*.5; if(p.x>1)p.x=0; x.fillStyle=Math.random()<.5?'rgba(64,224,255,.8)':'rgba(255,48,192,.7)'; x.fillRect(p.x*w2,p.y*h2,3,2); }
+        else if(m==='space'){ p.y+=p.v*dt*.15; if(p.y>1)p.y=0; x.fillStyle=p.s>1.4?'rgba(96,255,144,.8)':'rgba(220,235,255,.7)'; x.beginPath(); x.arc(p.x*w2,p.y*h2,p.s*.7,0,7); x.fill(); }
+        else if(m==='spore'){ p.y-=p.v*dt*.5; p.x+=Math.sin(p.ph)*.3; if(p.y<0){p.y=1;p.x=R(0,1);} x.fillStyle='rgba(160,255,80,.55)'; x.beginPath(); x.arc(p.x*w2,p.y*h2,p.s*.8,0,7); x.fill(); }
+        else if(m==='portal'){ p.ph+=dt; p.x+=Math.sin(p.ph)*.2; p.y+=Math.cos(p.ph*.7)*.15; x.fillStyle='rgba(192,96,255,.55)'; x.beginPath(); x.arc(p.x*w2,p.y*h2,p.s,0,7); x.fill(); }
+      }
+      // motif silüetleri
+      x.fillStyle='rgba(0,0,0,.5)';
+      if(m==='fog'){ for(let k=0;k<5;k++){const bx=k*w2/4; x.fillRect(bx,h2*.7,5,14); x.fillRect(bx-4,h2*.7-5,13,5);} }
+      if(m==='rain'||m==='cyber'){ for(let k=0;k<6;k++){const bx=k*w2/5, bh=14+((k*29)%30); x.fillRect(bx,h2*.78-bh,18,bh);} }
+      if(m==='snow'){ for(let k=0;k<4;k++){const bx=k*w2/3; x.beginPath(); x.moveTo(bx,h2*.5); x.lineTo(bx+9,h2*.78); x.lineTo(bx-9,h2*.78); x.fill();} }
+      if(m==='ember'||m==='spark'){ for(let k=0;k<4;k++){const bx=k*w2/3; x.fillRect(bx,h2*.66,10,12); x.fillStyle='rgba(255,150,60,.5)'; x.fillRect(bx+2,h2*.62,6,5); x.fillStyle='rgba(0,0,0,.5)';} }
+      if(m==='sand'){ for(let k=0;k<3;k++){const bx=k*w2/3; x.beginPath(); x.moveTo(bx-10,h2*.78); x.lineTo(bx,h2*.5); x.lineTo(bx+10,h2*.78); x.fill();} }
+      if(m==='space'){ x.strokeStyle='rgba(120,140,170,.6)'; for(let k=0;k<3;k++){const bx=k*w2/3; x.strokeRect(bx-10,h2*.55,20,23);} }
+      if(m==='spore'){ for(let k=0;k<4;k++){const bx=k*w2/3; x.beginPath(); x.arc(bx,h2*.7,8,Math.PI,0); x.fillRect(bx-2,h2*.7,4,10);} }
+      if(m==='portal'){ x.strokeStyle=w.ac; x.lineWidth=2; x.beginPath(); x.arc(w2/2,h2*.5,16,0,7); x.stroke(); x.beginPath(); x.arc(w2/2,h2*.5,9,0,7); x.stroke(); }
+    }
+    register(c,draw,true); io.observe(c);
+  });
+})();
+
+/* ================= SİLAH KARTLARI ================= */
+const GUNS=[
+ {id:'tabanca',ad:'Tabanca',fam:'pistol',hasar:24,sarj:12,menzil:60,fiyat:'Ücretsiz',prem:false,base:true},
+ {id:'uzi',ad:'UZI',fam:'smg',hasar:16,sarj:32,menzil:45,fiyat:'900 💰',prem:false,base:true},
+ {id:'pompali',ad:'Pompalı',fam:'shotgun',hasar:18,sarj:7,menzil:28,fiyat:'1.800 💰',prem:false,base:true},
+ {id:'ak47',ad:'AK-47',fam:'rifle',hasar:36,sarj:30,menzil:70,fiyat:'3.200 💰',prem:false,base:true},
+ {id:'m4',ad:'M4A1',fam:'m4',hasar:33,sarj:36,menzil:75,fiyat:'4.800 💰',prem:false,base:true},
+ {id:'keskin',ad:'Keskin Nişancı',fam:'sniper',hasar:260,sarj:5,menzil:100,fiyat:'6.000 💰',prem:false,base:true},
+ {id:'minigun',ad:'Minigun',fam:'minigun',hasar:25,sarj:160,menzil:60,fiyat:'11.000 💰',prem:false,base:true},
+ {id:'lazer',ad:'Plazma Tüfeği',fam:'lazer',hasar:70,sarj:45,menzil:90,fiyat:'18.000 💰',prem:false,base:true},
+ {id:'kartal',ad:'Çöl Kartalı',fam:'pistol',hasar:75,sarj:8,menzil:65,fiyat:'1.400 💰',prem:false,base:false},
+ {id:'mp5',ad:'MP5',fam:'smg',hasar:22,sarj:40,menzil:55,fiyat:'2.400 💰',prem:false,base:false},
+ {id:'cifte',ad:'Çifte Namlu',fam:'shotgun',hasar:30,sarj:2,menzil:22,fiyat:'2.600 💰',prem:false,base:false},
+ {id:'scar',ad:'SCAR-H',fam:'rifle',hasar:55,sarj:25,menzil:85,fiyat:'8.000 💰',prem:false,base:false},
+ {id:'agirm',ad:'Ağır Makineli',fam:'rifle',hasar:38,sarj:100,menzil:70,fiyat:'9.500 💰',prem:false,base:false},
+ {id:'altinak',ad:'Altın AK-47',fam:'rifle',hasar:62,sarj:45,menzil:80,fiyat:'80 💎',prem:true,base:false},
+ {id:'yaylim',ad:'Yaylım Ateşi',fam:'shotgun',hasar:24,sarj:20,menzil:32,fiyat:'150 💎',prem:true,base:false},
+ {id:'ray',ad:'Ray Tüfeği',fam:'lazer',hasar:650,sarj:8,menzil:110,fiyat:'250 💎',prem:true,base:false}
+];
+function drawGunShape(x,fam,accent,prem){
+  x.save(); x.lineCap='round'; x.lineJoin='round';
+  const fill=prem?'#f0c03022':'#1a2233';
+  const stroke=prem?'#f0c030':accent;
+  x.strokeStyle=stroke; x.fillStyle=fill; x.lineWidth=2.5;
+  const R=(a,b,c,d,e,h)=>{x.beginPath();x.rect(a,b,c,d,e);x.fill();x.stroke();};
+  switch(fam){
+    case 'pistol': R(-24,-10,32,10,0); R(-15,0,9,17,0); x.beginPath();x.moveTo(8,-7);x.lineTo(26,-7);x.lineWidth=3;x.stroke(); break;
+    case 'smg': R(-30,-11,42,12,0); R(-5,1,9,19,0); x.beginPath();x.moveTo(12,-8);x.lineTo(34,-8);x.lineWidth=3;x.stroke(); R(-40,-9,10,11,0); break;
+    case 'shotgun': R(-36,-9,56,8,3); R(-8,1,18,8,3); R(-48,-7,13,12,3); x.beginPath();x.moveTo(20,-5);x.lineTo(44,-5);x.lineWidth=3.4;x.stroke(); break;
+    case 'rifle': R(-34,-10,52,10,2); R(-5,1,9,17,4); R(-46,-8,12,12,2); x.beginPath();x.moveTo(18,-8);x.lineTo(44,-8);x.lineWidth=3;x.stroke(); R(-8,-18,16,7,2); break;
+    case 'm4': R(-34,-10,50,10,2); R(-6,1,9,16,4); R(-46,-8,12,12,2); x.beginPath();x.moveTo(16,-8);x.lineTo(46,-8);x.lineWidth=3;x.stroke(); R(-10,-19,20,6,2); break;
+    case 'sniper': R(-48,-8,78,6,2); x.beginPath();x.moveTo(30,-6);x.lineTo(58,-6);x.lineWidth=2.6;x.stroke(); R(-16,-21,28,8,4); R(-40,0,10,16,2); x.beginPath();x.moveTo(40,0);x.lineTo(46,14);x.moveTo(48,0);x.lineTo(54,14);x.lineWidth=2;x.stroke(); break;
+    case 'minigun': R(-36,-12,34,24,3); for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(-2,-4+k*2.4);x.lineTo(36,-9+k*4.5);x.lineWidth=2.4;x.stroke();} break;
+    case 'lazer': x.beginPath();x.roundRect(-32,-9,54,12,6);x.fill();x.stroke(); R(-42,-7,11,9,3); x.strokeStyle=prem?'#ffe98a':'#8ef0ff'; x.beginPath();x.moveTo(22,-3);x.lineTo(48,-3);x.lineWidth=3;x.stroke(); break;
+  }
+  x.restore();
+}
+(()=>{
+  const grid=document.getElementById('gunGrid');
+  const max={hasar:650,sarj:160,menzil:110};
+  GUNS.forEach(g=>{
+    const card=document.createElement('div');
+    card.className='gun rev'+(g.prem?' prem':'');
+    card.innerHTML='<canvas></canvas>'+
+      '<span class="tag '+(g.prem?'p':'b')+'">'+(g.prem?'💎 PREMIUM':(g.base?'TEMEL':'ÖZEL'))+'</span>'+
+      '<div class="nm">'+g.ad+'</div>'+
+      '<div class="pr'+(g.prem?'':' free')+'">'+g.fiyat+'</div>'+
+      bar('Hasar',g.hasar,max.hasar)+bar('Şarjör',g.sarj,max.sarj)+bar('Menzil',g.menzil,max.menzil);
+    function bar(l,v,m){ return '<div class="barlab"><span>'+l+'</span><span>'+v+'</span></div><div class="bar"><i style="width:'+Math.max(4,Math.round(v/m*100))+'%"></i></div>'; }
+    grid.appendChild(card);
+    const c=card.querySelector('canvas');
+    const accent=g.prem?'#f0c030':(g.fam==='lazer'||g.fam==='sniper'?'#38e0ff':'#ff8ba0');
+    function draw(){ const [w,h,x]=fit(c); x.clearRect(0,0,w,h); x.save(); x.translate(w/2,h/2+4); const sc=Math.min(w/110,h/52); x.scale(sc,sc); drawGunShape(x,g.fam,accent,g.prem); x.restore(); }
+    staticDraw(c,draw);
+  });
+})();
+
+/* ================= ELMAS KANVAS + PAKETLER ================= */
+(()=>{
+  const c=document.getElementById('elmasHero');
+  const sp=[]; for(let i=0;i<46;i++) sp.push({a:R(0,6.28),r:R(40,180),s:R(.6,2),v:R(.2,.8),y:R(0,1)});
+  function draw(t,dt){
+    const [w,h,x]=fit(c); x.clearRect(0,0,w,h);
+    const cx=w/2, cy=h/2;
+    // kristal
+    x.save(); x.translate(cx,cy); x.rotate(Math.sin(t*.5)*.08);
+    const s=Math.min(w,h)/3.4;
+    const faces=['#7df3ff','#38b6ff','#1e6fd0','#b8f6ff','#2aa8e8','#5fd8ff'];
+    const pts=[[0,-s*.9],[s*.55,-s*.25],[s*.32,s*.75],[-s*.32,s*.75],[-s*.55,-s*.25]];
+    for(let f=0;f<5;f++){ x.beginPath(); x.moveTo(0,0); x.lineTo(pts[f][0],pts[f][1]); x.lineTo(pts[(f+1)%5][0],pts[(f+1)%5][1]);
+      x.closePath(); x.fillStyle=faces[f]; x.globalAlpha=.85; x.fill(); x.globalAlpha=1; x.strokeStyle='rgba(255,255,255,.35)'; x.stroke(); }
+    x.restore();
+    // kıvılcımlar
+    for(const p of sp){ p.a+=p.v*dt; p.y-=dt*.05; if(p.y<0){p.y=1;p.a=R(0,6.28);}
+      const ox=cx+Math.cos(p.a)*p.r*(w/900+ .4), oy=cy+Math.sin(p.a)*p.r*.55;
+      x.fillStyle='rgba(160,235,255,'+(0.3+0.5*Math.abs(Math.sin(p.a*3)))+')';
+      x.fillRect(ox,oy-h*.35+p.y*h*.7,p.s,p.s);
+    }
+    // alt çizgi ışık
+    const g=x.createLinearGradient(0,h*.8,0,h); g.addColorStop(0,'transparent'); g.addColorStop(1,'rgba(56,224,255,.12)');
+    x.fillStyle=g; x.fillRect(0,h*.8,w,h*.2);
+  }
+  register(c,draw,true); io.observe(c);
+
+  const PAKET=[
+    {m:50,t:'Başlangıç',b:'İlk elmasların, küçük yükseltmeler için.',hot:false},
+    {m:150,t:'Popüler',b:'En çok tercih edilen paket; özel silaha yeter.',hot:true},
+    {m:400,t:'Cömert',b:'Büyük cephanelik ve yetenek seti için ideal.',hot:false},
+    {m:1000,t:'Savaş Lordu',b:'En değerli paket; Ray Tüfeği dahil her şey.',hot:false}
+  ];
+  const row=document.getElementById('pkgRow');
+  PAKET.forEach(p=>{
+    const d=document.createElement('div'); d.className='pkg rev'+(p.hot?' hot':'');
+    d.innerHTML=(p.hot?'<span class="badge">EN POPÜLER</span>':'')+
+      '<div class="dm">💎<small>'+p.m+'</small></div><h3>'+p.t+'</h3><p>'+p.b+'</p>'+
+      '<span class="buy">Google Play ile Satın Al</span>';
+    row.appendChild(d);
+  });
+
+  const EX=[
+    {ic:'🔫',ad:'Altın AK-47',d:'Hasar 62 • delme 4 • altın kaplama gövde',c:'80 💎'},
+    {ic:'🔥',ad:'Yaylım Ateşi',d:'Atış başına 10 saçma • yakın mesafe baskını',c:'150 💎'},
+    {ic:'⚡',ad:'Ray Tüfeği',d:'Hasar 650 • delme 20 • menzil 110',c:'250 💎'},
+    {ic:'🩸',ad:'Vampir Yetenek',d:'Her öldürmede +3 can kazandırır',c:'8 💎'},
+    {ic:'❄',ad:'Zaman Dondur',d:'Aktif: tüm zombileri dondurur (35 sn bekleme)',c:'10 💎'},
+    {ic:'✈',ad:'Hava Saldırısı',d:'Aktif: sürünün üstüne bomba yağmuru (45 sn)',c:'15 💎'},
+    {ic:'🛸',ad:'Saldırı Dronu',d:'Yanında uçar, yakındaki zombileri kendi vurur',c:'120 💎'},
+    {ic:'🛡',ad:'Demir Deri + Set',d:'Özel görünümlü yetenek paketleri mağazada',c:'💎',more:true},
+    {ic:'🎁',ad:'Günlük Görevler',d:'4 günlük görev + seri ödül; elmas değil 💰 kazandırır',c:'Ücretsiz'}
+  ];
+  const eg=document.getElementById('exGrid');
+  EX.forEach(e=>{
+    const d=document.createElement('div'); d.className='ex rev';
+    d.innerHTML='<div class="eic">'+e.ic+'</div><div><b>'+e.ad+'</b><small>'+e.d+'</small></div><div class="cost">'+e.c+'</div>';
+    eg.appendChild(d);
+  });
+})();
+
+/* ================= SAVUNMA VERİLERİ ================= */
+(()=>{
+  const doors=[
+    {ad:'Tahta Kapı',can:'600 can',p:'Başlangıç',tier:0},
+    {ad:'Sağlam Tahta',can:'1.200 can',p:'800 💰',tier:1},
+    {ad:'Taş Kapı',can:'2.200 can',p:'2.000 💰',tier:2},
+    {ad:'Demir Kapı',can:'3.800 can',p:'4.500 💰',tier:3},
+    {ad:'Altın Kapı',can:'6.500 can',p:'9.000 💰',tier:4}
+  ];
+  const dc=document.getElementById('doorList');
+  doors.forEach((d,i)=>{
+    const row=document.createElement('div'); row.className='drow';
+    row.innerHTML='<canvas></canvas><div><b>'+d.ad+'</b><small>'+d.can+'</small></div><span class="p">'+d.p+'</span>';
+    dc.appendChild(row);
+    const c=row.querySelector('canvas');
+    function draw(){
+      const [w,h,x]=fit(c); x.clearRect(0,0,w,h);
+      const cols=['#6b3f1d','#8a5a2a','#777c86','#3a3f4a','#d8a820'];
+      x.fillStyle=cols[d.tier]; x.strokeStyle='rgba(255,255,255,.25)'; x.lineWidth=1.5;
+      x.beginPath(); x.roundRect(8,6,w-16,h-12,4); x.fill(); x.stroke();
+      x.strokeStyle='rgba(0,0,0,.4)';
+      for(let k=1;k<4;k++){ x.beginPath(); x.moveTo(8,6+k*(h-12)/4); x.lineTo(w-8,6+k*(h-12)/4); x.stroke(); }
+      if(d.tier>=2){ x.strokeStyle='rgba(255,255,255,.5)'; x.strokeRect(14,12,w-28,h-24); }
+      if(d.tier>=3){ x.fillStyle='#1b1e26'; x.beginPath(); x.arc(w-18,h/2,3,0,7); x.fill(); }
+      if(d.tier===4){ x.fillStyle='rgba(255,230,120,.5)'; x.fillRect(10,8,w-20,3); }
+    }
+    staticDraw(c,draw);
+  });
+
+  const soldiers=[
+    {ic:'🪖',ad:'Er',d:'Tabanca • hasar 22 • menzil 18',p:'600 💰'},
+    {ic:'🎯',ad:'Tüfekçi',d:'AK-47 • hasar 30 • menzil 22',p:'1.800 💰'},
+    {ic:'🔭',ad:'Keskin Asker',d:'Keskin nişancı • hasar 220 • menzil 45',p:'3.500 💰'},
+    {ic:'⚙',ad:'Ağır Asker',d:'Minigun • hasar 18 • menzil 20',p:'7.000 💰'}
+  ];
+  const sc=document.getElementById('soldierList');
+  soldiers.forEach(s=>{
+    const row=document.createElement('div'); row.className='drow';
+    row.innerHTML='<div style="font-size:26px">'+s.ic+'</div><div><b>'+s.ad+'</b><small>'+s.d+'</small></div><span class="p">'+s.p+'</span>';
+    sc.appendChild(row);
+  });
+
+  const towers=[
+    {ic:'🔶',ad:'Dikenli Tel',d:'Hasar 12 • zombiyi %35 yavaşlatır',p:'1.200 💰'},
+    {ic:'🔷',ad:'Jiletli Tel',d:'Hasar 26 • yavaşlatma %50',p:'2.500 💰'},
+    {ic:'⚡',ad:'Elektrikli Tel',d:'Hasar 48 • yavaşlatma %65',p:'5.000 💰'},
+    {ic:'🔴',ad:'Kızıl Lazer Kule',d:'Hasar 45 • menzil 14 (4 köşe)',p:'3.000 💰'},
+    {ic:'🔵',ad:'Plazma Lazer Kule',d:'Hasar 85 • menzil 18',p:'4.500 💰'},
+    {ic:'🟣',ad:'Mor Yıkıcı Kule',d:'Hasar 150 • menzil 23',p:'7.000 💰'}
+  ];
+  const tc=document.getElementById('towerList');
+  towers.forEach(t=>{
+    const row=document.createElement('div'); row.className='drow';
+    row.innerHTML='<div style="font-size:26px">'+t.ic+'</div><div><b>'+t.ad+'</b><small>'+t.d+'</small></div><span class="p">'+t.p+'</span>';
+    tc.appendChild(row);
+  });
+})();
+
+/* ================= SAYAÇLAR + REVEAL ================= */
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); cio.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>cio.observe(el));
+
+const nio=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    e.target.querySelectorAll('em[data-target]').forEach(elm=>{
+      const target=+elm.dataset.target, t0=performance.now(), dur=1500;
+      (function f(t){ const p=Math.min(1,(t-t0)/dur), k=1-Math.pow(1-p,3);
+        elm.textContent=Math.round(target*k); if(p<1) requestAnimationFrame(f); })(t0);
+    });
+    nio.unobserve(e.target);
+  }});
+},{threshold:.3});
+const hs=document.getElementById('heroStats'); if(hs) nio.observe(hs);
+
+addEventListener('resize',()=>{ staticDraws.forEach(s=>s.draw()); });
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
